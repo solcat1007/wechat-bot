@@ -11,6 +11,8 @@ AIGC:
 
 # WeChatBot v3.28
 
+[![CI](https://github.com/solcat1007/wechat-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/wechat-bot/actions/workflows/ci.yml)
+
 > 基于 Python 的微信 AI 机器人 —— 让你的微信拥有一个智能聊天助手。
 
 ## ✨ 功能特性
