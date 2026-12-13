@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax-and-config:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Syntax compile & template config audit
+        run: |
+          python -m py_compile bot.py config.example.py config_editor.py solcat_eggs.py updater.py
+          python -c "import importlib.util; spec = importlib.util.spec_from_file_location('cfg', 'config.example.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); print('Template config loaded OK')"
